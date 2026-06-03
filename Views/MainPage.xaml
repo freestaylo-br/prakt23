@@ -1,0 +1,115 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:models="clr-namespace:prakt23.Models"
+             xmlns:viewModels="clr-namespace:prakt23.ViewModels"
+             x:Class="prakt23.Views.MainPage"
+             x:DataType="viewModels:MainViewModel"
+             x:Name="MainPageName"
+             BackgroundColor="White">
+    <ContentPage.BindingContext>
+        <viewModels:MainViewModel />
+    </ContentPage.BindingContext>
+
+    <Grid Padding="20"
+          RowDefinitions="Auto,*"
+          RowSpacing="16">
+        <Grid Grid.Row="0"
+              ColumnDefinitions="*,Auto">
+            <Label Text="Список дел"
+                   FontSize="30"
+                   FontAttributes="Bold"
+                   TextColor="Black"
+                   VerticalOptions="Center" />
+
+            <ImageButton Grid.Column="1"
+                         Source="add.png"
+                         Command="{Binding AddCommand}"
+                         WidthRequest="48"
+                         HeightRequest="48"
+                         Padding="8"
+                         BackgroundColor="Transparent" />
+        </Grid>
+
+        <CollectionView Grid.Row="1"
+                        ItemsSource="{Binding Todos}"
+                        SelectionMode="None">
+            <CollectionView.EmptyView>
+                <Label Text="Список пуст"
+                       TextColor="Gray"
+                       HorizontalOptions="Center"
+                       VerticalOptions="Center" />
+            </CollectionView.EmptyView>
+
+            <CollectionView.ItemTemplate>
+                <DataTemplate x:DataType="models:TodoItem">
+                    <Border Stroke="#CFCFCF"
+                            StrokeThickness="1"
+                            BackgroundColor="#F8F8F8"
+                            Padding="12"
+                            Margin="0,0,0,8">
+                        <Border.StrokeShape>
+                            <RoundRectangle CornerRadius="6" />
+                        </Border.StrokeShape>
+
+                        <Grid ColumnDefinitions="Auto,*,Auto,Auto"
+                              RowDefinitions="Auto,Auto,Auto"
+                              ColumnSpacing="12"
+                              RowSpacing="4">
+                            <CheckBox Grid.Row="0"
+                                      Grid.Column="0"
+                                      Grid.RowSpan="3"
+                                      IsChecked="{Binding IsDone}"
+                                      Color="#4F2DE2"
+                                      VerticalOptions="Start" />
+
+                            <Label Grid.Row="0"
+                                   Grid.Column="1"
+                                   Text="{Binding Title}"
+                                   FontAttributes="Bold"
+                                   FontSize="16"
+                                   TextColor="Black" />
+
+                            <Label Grid.Row="1"
+                                   Grid.Column="1"
+                                   Text="{Binding DueDate, StringFormat='Срок: {0:dd.MM.yyyy}'}"
+                                   TextColor="#666666"
+                                   FontSize="14" />
+
+                            <Label Grid.Row="2"
+                                   Grid.Column="1"
+                                   Text="{Binding Description}"
+                                   TextColor="#555555"
+                                   FontSize="14"
+                                   LineBreakMode="WordWrap" />
+
+                            <ImageButton Grid.Row="0"
+                                         Grid.Column="2"
+                                         Grid.RowSpan="3"
+                                         Source="edit.png"
+                                         Command="{Binding Source={x:Reference MainPageName}, Path=BindingContext.UpdateCommand}"
+                                         CommandParameter="{Binding .}"
+                                         WidthRequest="42"
+                                         HeightRequest="42"
+                                         Padding="8"
+                                         BackgroundColor="Transparent"
+                                         VerticalOptions="Center" />
+
+                            <ImageButton Grid.Row="0"
+                                         Grid.Column="3"
+                                         Grid.RowSpan="3"
+                                         Source="delete.png"
+                                         Command="{Binding Source={x:Reference MainPageName}, Path=BindingContext.DeleteCommand}"
+                                         CommandParameter="{Binding .}"
+                                         WidthRequest="42"
+                                         HeightRequest="42"
+                                         Padding="8"
+                                         BackgroundColor="Transparent"
+                                         VerticalOptions="Center" />
+                        </Grid>
+                    </Border>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+    </Grid>
+</ContentPage>

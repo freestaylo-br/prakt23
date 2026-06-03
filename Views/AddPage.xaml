@@ -1,0 +1,102 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:viewModels="clr-namespace:prakt23.ViewModels"
+             x:Class="prakt23.Views.AddPage"
+             x:DataType="viewModels:AddEditViewModel"
+             BackgroundColor="White">
+    <ContentPage.BindingContext>
+        <viewModels:AddEditViewModel />
+    </ContentPage.BindingContext>
+
+    <Grid Padding="20"
+          RowDefinitions="Auto,Auto,Auto,Auto,Auto,*,Auto"
+          RowSpacing="12">
+        <Label Grid.Row="0"
+               Text="{Binding PageTitle}"
+               FontSize="30"
+               FontAttributes="Bold"
+               TextColor="Black" />
+
+        <Label Grid.Row="1"
+               Text="Название:"
+               FontSize="16"
+               TextColor="Black"
+               Margin="0,18,0,0" />
+
+        <Entry Grid.Row="2"
+               Text="{Binding Title}"
+               FontSize="16"
+               TextColor="Black"
+               BackgroundColor="White" />
+
+        <Label Grid.Row="3"
+               Text="Выполнить до:"
+               FontSize="16"
+               TextColor="Black" />
+
+        <Border Grid.Row="4"
+                Stroke="#DDDDDD"
+                StrokeThickness="1"
+                BackgroundColor="White"
+                Padding="12,0"
+                WidthRequest="220"
+                HeightRequest="44"
+                HorizontalOptions="Start">
+            <Border.StrokeShape>
+                <RoundRectangle CornerRadius="4" />
+            </Border.StrokeShape>
+
+            <Grid ColumnDefinitions="*,Auto">
+                <Label Text="{Binding DueDate, StringFormat='{0:dd.MM.yyyy}'}"
+                       FontSize="16"
+                       TextColor="Black"
+                       VerticalOptions="Center" />
+
+                <Label Grid.Column="1"
+                       Text="&#xE787;"
+                       FontFamily="Segoe MDL2 Assets"
+                       FontSize="14"
+                       TextColor="#666666"
+                       VerticalOptions="Center" />
+
+                <DatePicker Grid.ColumnSpan="2"
+                            Date="{Binding DueDate}"
+                            Opacity="0.01"
+                            TextColor="Transparent"
+                            BackgroundColor="Transparent"
+                            HorizontalOptions="Fill"
+                            VerticalOptions="Fill" />
+            </Grid>
+        </Border>
+
+        <Grid Grid.Row="5"
+              RowDefinitions="Auto,*"
+              RowSpacing="12">
+            <Label Grid.Row="0"
+                   Text="Описание:"
+                   FontSize="16"
+                   TextColor="Black" />
+
+            <Editor Grid.Row="1"
+                    Text="{Binding Description}"
+                    AutoSize="Disabled"
+                    FontSize="16"
+                    TextColor="Black"
+                    BackgroundColor="White" />
+        </Grid>
+
+        <VerticalStackLayout Grid.Row="6"
+                             Spacing="14">
+
+            <Button Text="Сохранить"
+                    Command="{Binding SaveCommand}"
+                    WidthRequest="150"
+                    HeightRequest="52"
+                    BackgroundColor="#512BD4"
+                    TextColor="White"
+                    CornerRadius="8"
+                    HorizontalOptions="Center" />
+        </VerticalStackLayout>
+    </Grid>
+</ContentPage>
